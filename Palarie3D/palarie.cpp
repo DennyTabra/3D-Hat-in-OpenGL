@@ -271,7 +271,7 @@ void PeneElegante1() {
 	glRotatef(90.0, 0.0, 1.0, 0.0);
 
     glScalef(0.2f, 1.4f, 0.1f);
-    gluSphere(quadric, 25.0f, 48, 32);
+    gluSphere(quadric, 25.0f, 96, 64);
     glPopMatrix();
 	gluDeleteQuadric(quadric);
 	glEnable(GL_TEXTURE_2D);
@@ -288,21 +288,20 @@ void Cap() {
     glPushMatrix();
     glTranslatef(00.0, -100.0, -150.0);
     glRotatef(90.0, 1.0, 0.0, 0.0);
-    gluQuadricTexture(quadric, GL_TRUE);
-    gluSphere(quadric, raza, 64, 48);
+    gluSphere(quadric, raza, 128, 96);
 
     glPushMatrix();
     glTranslatef(raza, 0.0f, 0.0f);
     glRotatef(90.0, 0.0, 1.0, 0.0);
     glScalef(0.3f, 0.5f, 0.2f);
-    gluSphere(quadric,raza * 0.5, 10, 10);
+    gluSphere(quadric, raza * 0.5, 32, 24);
     glPopMatrix();
 
     glPushMatrix();
     glTranslatef(-raza, 0.0f, 0.0f);
     glRotatef(90.0, 0.0, 1.0, 0.0);
     glScalef(0.3f, 0.5f, 0.2f);
-    gluSphere(quadric, raza * 0.5,10,10);
+    gluSphere(quadric, raza * 0.5, 32, 24);
     glPopMatrix();
 	gluDeleteQuadric(quadric);
     glPopMatrix();
@@ -384,7 +383,7 @@ void JumatateSfera(int raza) {
     gluQuadricTexture(quadric, GL_TRUE);             
     gluQuadricNormals(quadric, GLU_SMOOTH);        
 
-    gluSphere(quadric, raza, 64, 48);               
+    gluSphere(quadric, raza, 128, 96);               
 
     gluDeleteQuadric(quadric);  
 	
@@ -412,7 +411,7 @@ void Cilindru() {
 
     glBindTexture(GL_TEXTURE_2D, texturaPanglica); 
     glTranslatef(0, 0, 23);
-    gluCylinder(quad, 75.0, 75.0, 15.0, 64, 1);
+    gluCylinder(quad, 75.0, 75.0, 15.0, 128, 1);
 
     glPushMatrix();
     glTranslatef(0, 75, 7.5);
@@ -437,14 +436,10 @@ void Bezier() {
     glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);    
     glEnable(GL_MAP2_TEXTURE_COORD_2);
 
-    const GLfloat coordonateTextura[2][2][2] = {
-        {{0.0f, 0.0f}, {0.0f, 1.0f}},
-        {{1.0f, 0.0f}, {1.0f, 1.0f}}
-    };
     glMap2f(GL_MAP2_TEXTURE_COORD_2,
-        0.0f, 1.0f, 2, 2,
-        0.0f, 1.0f, 4, 2,
-        &coordonateTextura[0][0][0]);
+        0.0, 1.0, 3, 9,
+        0.0, 1.0, 27, 9,
+        &ctrlpoints[0][0][0]);
 
     glEnable(GL_MAP2_VERTEX_3);
     glMap2f(GL_MAP2_VERTEX_3,
@@ -487,7 +482,7 @@ GLuint incarcaTextura(const char* cale)
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
     glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
     const int rezultat = gluBuild2DMipmaps(GL_TEXTURE_2D, 3, imagine->sizeX, imagine->sizeY,
                                            GL_RGB, GL_UNSIGNED_BYTE, imagine->data);
@@ -503,8 +498,8 @@ GLuint incarcaTextura(const char* cale)
 
 void setupLighting() {
     GLfloat ambientLight0[] = { 0.3f, 0.3f, 0.3f, 1.0f };
-    GLfloat diffuseLight0[] = { 1.0, 1.0, 1.0, 1.0f };
-    GLfloat specularLight0[] = { 0.8f, 0.8f, 0.8f, 1.0f };
+    GLfloat diffuseLight0[] = { 0.85f, 0.83f, 0.80f, 1.0f };
+    GLfloat specularLight0[] = { 0.55f, 0.55f, 0.55f, 1.0f };
     GLfloat lightPosition0[] = { 400.0f, 100.0f, 100.0f, 1.0f };
 
     glEnable(GL_LIGHTING);
@@ -514,6 +509,12 @@ void setupLighting() {
     glLightfv(GL_LIGHT0, GL_DIFFUSE, diffuseLight0);
     glLightfv(GL_LIGHT0, GL_SPECULAR, specularLight0);
     glLightfv(GL_LIGHT0, GL_POSITION, lightPosition0);
+
+    const GLfloat fillPosition[] = { -400.0f, 150.0f, 300.0f, 0.0f };
+    const GLfloat fillDiffuse[] = { 0.24f, 0.27f, 0.32f, 1.0f };
+    glEnable(GL_LIGHT1);
+    glLightfv(GL_LIGHT1, GL_POSITION, fillPosition);
+    glLightfv(GL_LIGHT1, GL_DIFFUSE, fillDiffuse);
 
 	
     glColorMaterial(GL_FRONT_AND_BACK, GL_AMBIENT_AND_DIFFUSE);
@@ -532,10 +533,11 @@ void setupLighting() {
 }
 
 bool myInit() {
-    glClearColor(0.529f, 0.808f, 0.922f,0.0);  
+    glClearColor(0.75f, 0.86f, 0.94f, 1.0f);  
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_NORMALIZE);
     glEnable(GL_AUTO_NORMAL);
+    glShadeModel(GL_SMOOTH);
 
     setupLighting();
 
@@ -594,7 +596,7 @@ void CALLBACK display() {
 	glEnable(GL_LIGHTING);
 
 	glPopMatrix();
-    glFlush();
+    auxSwapBuffers();
 
 }
 
@@ -641,7 +643,7 @@ static void CALLBACK myReshape(int width, int height) {
 }
 
 int main() {
-    auxInitDisplayMode(AUX_SINGLE | AUX_RGB | AUX_DEPTH);
+    auxInitDisplayMode(AUX_DOUBLE | AUX_RGB | AUX_DEPTH);
     auxInitPosition(100, 50, 1200, 650);
     if (!auxInitWindow("Palarie")) {
         fprintf(stderr, "Nu se poate crea fereastra OpenGL.\n");

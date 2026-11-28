@@ -1,6 +1,8 @@
 # Pălărie 3D
 
-Proiect de grafică pe calculator în C++ și OpenGL: un model 3D de pălărie texturată, cu animație, iluminare și controlul camerei.
+Proiect universitar de grafică pe calculator, realizat în C++ și OpenGL. Aplicația construiește și animează o pălărie 3D texturată, într-o scenă interactivă cu iluminare și cameră controlabilă.
+
+Modelul combină primitive geometrice cu o suprafață Bézier pentru borul pălăriei. Scena folosește transformări geometrice, texturi BMP, iluminare și materiale, test de adâncime și decupare. Animația este calculată în funcție de timpul scurs, iar randarea folosește dublă bufferizare pentru mișcare mai fluidă.
 
 ## Compilare și rulare
 
